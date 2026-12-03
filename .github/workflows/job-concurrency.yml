@@ -1,0 +1,24 @@
+name: Deploy Next Js App
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  sadiq-build:
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: sadiq-deploy
+      cancel-in-progress: true
+
+    steps:
+      - name: Sadiq Checkout Repository
+        uses: actions/checkout@v4
+      - name: Sadiq Install Dependencies
+        run: npm install
+      - name: Sadiq Build Next.JS App
+        run: npm run build
+      - name: Sadiq Deploy App
+        run: echo "Deploying App..."
+        
